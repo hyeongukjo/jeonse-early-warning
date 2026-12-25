@@ -1,0 +1,18 @@
+# 원본·가공 데이터 (용량이 커서 제외, Collect_rtms.py와 노트북으로 다시 생성)
+raw/
+raw_*/
+rtms_*.csv
+processed/
+*.pkl
+
+# 모델 예측값 (노트북 실행 시 생성). preds_v1/rf.csv는 노트북 입력이라 포함
+preds/
+
+# 인증키
+.env
+
+# 파이썬·주피터·OS
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db

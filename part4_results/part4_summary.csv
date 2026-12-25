@@ -1,0 +1,16 @@
+단계,모델,설정,검증 AUC,학습 시간(초)
+참고,기준선 B,ratio_now + ratio_now_na 로지스틱 (3부와 동일),0.9516,0.0
+시작 설정,rf,"시작: n_est=300, leaf=50, balanced_subsample",0.9745,50.7
+시작 설정,gb,"시작: n_est=200, lr=0.1, depth=3, subsample=0.5, balanced 가중치",0.9728,118.5
+조정,rf,"조정(10만): {'max_depth': None, 'min_samples_leaf': 20, 'max_features': 'sqrt'}",0.9747,8.9
+조정,gb,"조정(10만): {'learning_rate': 0.1, 'max_depth': 5}",0.9764,63.8
+조정,ada,조정(10만): learning_rate=0.5,0.9621,28.4
+조정,knn,조정(5만): n_neighbors=101,0.9605,4.1
+조정,mlp,조정(10만+오버샘플링): alpha=0.001,0.9679,63.3
+최종,rf,"최종: n_est=300, {'max_depth': None, 'min_samples_leaf': 20, 'max_features': 'sqrt'} (테스트=1~12월 재학습)",0.9763,47.9
+최종,gb,"최종: n_est=200, subsample=0.5, {'learning_rate': 0.1, 'max_depth': 5} (테스트=1~12월 재학습)",0.9771,405.5
+최종,ada,"최종(전체): n_est=200, learning_rate=0.5",0.9619,82.1
+최종,bag,최종(전체): 기본 트리 × 100,0.9597,40.3
+최종,knn,최종(5만): n_neighbors=101,0.9605,9.3
+최종,mlp,"최종(10만+오버샘플링): (32,16), alpha=0.001",0.9679,0.0
+예비 모델,rf,예비 모델: 후보 변수 22개 (1~9월 학습),0.9734,18.7
